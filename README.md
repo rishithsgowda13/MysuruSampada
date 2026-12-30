@@ -2,11 +2,11 @@
 
 <img src="./public/mysuru-sampada-logo.jpg" alt="Mysuru Sampada Logo" width="160" />
 
-# 🏛️ Mysuru Sampada
+# Mysuru Sampada
 
-**Digital heritage & tourism showcase**
+**Digital heritage and tourism guide**
 
-An interactive web application for exploring Mysuru's cultural landmarks, hidden gems, local cuisine, and traditional artisans—complete with multi-language support, theme switching, and a guided trip planner.
+A React and Vite web application for browsing Mysuru's cultural landmarks, local food, traditional artisans, and trip planning tools, with multi-language support and theme switching.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-mysurusampada.vercel.app-800000?style=for-the-badge&logo=vercel&logoColor=white)](https://mysurusampada.vercel.app)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
@@ -17,27 +17,19 @@ An interactive web application for exploring Mysuru's cultural landmarks, hidden
 
 </div>
 
----
+## Overview
 
-## Problem & Solution
-
-**The Problem:** Visitors and locals looking to explore Mysuru's royal heritage, lesser-known cultural spots, and traditional craft workshops often face scattered information, language barriers, and static travel guides.
-
-**The Solution:** Mysuru Sampada brings curated heritage sites, artisan profiles, local food spots, and trip planning together into a single responsive web app with English, Hindi, and Kannada support, helping travelers discover both iconic landmarks and local crafts in one place.
-
----
+Information about Mysuru's heritage sites, local craft workshops, and food spots is often spread across separate guides and available in a single language. Mysuru Sampada groups places, artisan profiles, map links, and trip planning views into one React web app with English, Hindi, and Kannada translations.
 
 ## Key Features
 
-- **Curated Heritage & Craft Discovery:** Browse famous places, hidden gems, hotels, local food, culture, and artisan workshops across `/explore`, `/explore/:type`, `/landing`, and `/artisan/:id` (powered by static datasets in `src/data/` plus user-submitted places saved in `localStorage`).
-- **Multi-Language Support (i18n):** Instant switching between **English**, **Hindi (हिंदी)**, and **Kannada (ಕನ್ನಡ)** via `LanguageContext`, persisted in `localStorage`.
-- **Light & Dark Themes:** Adaptive light and dark modes (`Layout.jsx`, `ThemeToggle.jsx`) with an HTML5 Canvas `ParticleBackground` rendered in dark mode.
-- **Role-Based Dashboards (Simulated Auth):** Client-side login and role routing for **User**, **Partner**, and **Admin/Owner** dashboards (`UserDashboard`, `PartnerDashboard`, `OwnerDashboard`), guarded by `ProtectedRoute` and `MaintenanceGuard` using `localStorage` and demo credentials.
-- **Trip Planning & Voyage Itinerary Builder:** Guided trip planner (`/trip-planning`) and multi-tab itinerary/expense workspace (`/voyage/*`) using a simulated `localStorage` entity store and mock itinerary generator (`src/api/base44Client.js`).
-- **Map & Nearby Spots View:** `/map` (`MapView.jsx`) uses the browser Geolocation API to launch external Google Maps directions and displays static nearby artisan spots *(the embedded Google Maps iframe currently uses a placeholder key)*.
-- **Community Place Submissions:** Floating action button on `/landing` opens `SubmissionModal` to submit new entries stored in `localStorage`.
-
----
+- **Heritage, Food, and Artisan Listings:** Browse famous places, hidden gems, hotels, local food, culture, and artisan workshops across `/explore`, `/explore/:type`, `/landing`, and `/artisan/:id`. Entries come from static datasets in `src/data/` and user-submitted places saved in `localStorage`.
+- **Multi-Language Support (i18n):** Switch between **English**, **Hindi (हिंदी)**, and **Kannada (ಕನ್ನಡ)** via `LanguageContext`, persisted in `localStorage`.
+- **Light and Dark Themes:** Toggle between light and dark modes (`Layout.jsx`, `ThemeToggle.jsx`), with an HTML5 Canvas `ParticleBackground` rendered in dark mode.
+- **Role-Based Dashboards (Demo Auth):** Client-side login and role routing for **User**, **Partner**, and **Admin/Owner** dashboards (`UserDashboard`, `PartnerDashboard`, `OwnerDashboard`), guarded by `ProtectedRoute` and `MaintenanceGuard` using `localStorage` and demo credentials.
+- **Trip Planning and Voyage Itinerary Views:** Multi-step trip planner (`/trip-planning`) and itinerary/expense workspace (`/voyage/*`) backed by a simulated `localStorage` entity store and mock itinerary generator (`src/api/base44Client.js`).
+- **Map and Nearby Spots View:** `/map` (`MapView.jsx`) uses the browser Geolocation API to open Google Maps directions in a new tab and lists static nearby artisan spots *(the embedded Google Maps iframe currently uses a placeholder key)*.
+- **Place Submissions:** A floating action button on `/landing` opens `SubmissionModal` to add new entries stored in `localStorage`.
 
 ## System Architecture
 
@@ -55,8 +47,6 @@ flowchart TD
     V --> MC["Mock Client (base44Client.js -> localStorage)"]
     M --> GEO["Browser Geolocation & External Google Maps"]
 ```
-
----
 
 ## Project Structure
 
@@ -110,14 +100,12 @@ Mysuru Sampada/
 └── vite.config.js
 ```
 
----
-
 ## Getting Started (Local Setup)
 
 ### Prerequisites
 - Node.js (v18+ recommended) and npm
 
-### Installation & Running
+### Installation and Running
 
 ```bash
 # 1. Install dependencies
@@ -138,14 +126,12 @@ npm run dev
 
 ### Environment Variables
 
-The scaffolded `src/api/supabaseClient.js` reads the following Vite environment variables (create a local `.env` file if wiring up Supabase; never commit `.env` with real keys):
+The unwired `src/api/supabaseClient.js` file reads the following Vite environment variables (create a local `.env` file if connecting Supabase; never commit `.env` with real keys):
 
 ```env
 VITE_SUPABASE_URL=your_supabase_project_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
-
----
 
 ## Screenshots
 
