@@ -22,3 +22,13 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# OS / Build / Cache
+.DS_Store
+Thumbs.db
+.vercel
